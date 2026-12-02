@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetRift 3D — Procedural Bryce 3D Domain Creature Sequel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>NETRIFT 3D</h1>
+      <span>Deterministic Domain Genetics • Procedural Bryce 3D Low-Poly Engine</span>
+    </div>
+    <nav class="top-nav">
+      <button class="btn tab-btn active" data-tab="hunter">Domain Hunter</button>
+      <button class="btn tab-btn" data-tab="battle">3D Battle Arena</button>
+      <button class="btn tab-btn" data-tab="vault">3D Vault</button>
+      <button class="btn tab-btn" data-tab="fusion">Fusion Lab</button>
+      <button class="btn" id="muteBtn">Audio: On</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- INTERACTIVE BRYCE 3D STAGE -->
+    <section class="stage-card">
+      <div class="stage-canvas-wrap">
+        <canvas id="stageCanvas"></canvas>
+        <div class="stage-hud-top">
+          <div class="hud-pill">
+            <div class="hud-name" id="hudName">Loading...</div>
+            <div class="hud-sub" id="hudSub">Bryce 3D Renderer</div>
+          </div>
+          <div class="hud-pill" style="text-align:right;">
+            <div class="hud-sub" id="hudRarity">DNA #00000000</div>
+          </div>
+        </div>
+        <div class="hud-hint">Drag to orbit • Scroll to zoom</div>
+      </div>
+
+      <!-- 4-TIER HIERARCHICAL URL GENETICS READOUT -->
+      <div class="dna-bar">
+        <div class="dna-cell"><small>1. TLD Realm</small><strong id="dnaTld">—</strong></div>
+        <div class="dna-cell"><small>2. Domain Bloodline</small><strong id="dnaDomain">—</strong></div>
+        <div class="dna-cell"><small>3. Subdomain Caste</small><strong id="dnaSub">—</strong></div>
+        <div class="dna-cell"><small>4. Path Specimen</small><strong id="dnaPath">—</strong></div>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY CONSOLE -->
+    <section class="console-card">
+      <!-- TAB 1: DOMAIN HUNTER -->
+      <div class="tab-pane active" id="tab-hunter">
+        <div class="input-row">
+          <input id="urlInput" type="text" value="whitemask.com" placeholder="Enter any domain, subdomain, or URL...">
+          <button class="btn primary" id="scanBtn">Scan Rift</button>
+        </div>
+
+        <div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-bottom:4px;">Mutate Current Domain via Subdomain Caste:</div>
+          <div class="chip-row">
+            <button class="chip" data-sub="">root</button>
+            <button class="chip" data-sub="api">api.</button>
+            <button class="chip" data-sub="docs">docs.</button>
+            <button class="chip" data-sub="dev">dev.</button>
+            <button class="chip" data-sub="mail">mail.</button>
+            <button class="chip" data-sub="shop">shop.</button>
+            <button class="chip" data-sub="archive">archive.</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-bottom:4px;">Iconic Web Realms:</div>
+          <div class="chip-row">
+            <button class="chip" data-preset="whitemask.com">whitemask.com</button>
+            <button class="chip" data-preset="wikipedia.org">wikipedia.org</button>
+            <button class="chip" data-preset="en.wikipedia.org/wiki/Dragon">en.wikipedia.org/wiki/Dragon</button>
+            <button class="chip" data-preset="nasa.gov">nasa.gov</button>
+            <button class="chip" data-preset="api.github.com">api.github.com</button>
+            <button class="chip" data-preset="news.ycombinator.com">news.ycombinator.com</button>
+            <button class="chip" data-preset="tokyo.jp">tokyo.jp</button>
+            <button class="chip" data-preset="void.net">void.net</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><small>HP</small><strong id="sHp">0</strong></div>
+          <div class="stat-box"><small>ATK</small><strong id="sAtk">0</strong></div>
+          <div class="stat-box"><small>DEF</small><strong id="sDef">0</strong></div>
+          <div class="stat-box"><small>SPD</small><strong id="sSpd">0</strong></div>
+          <div class="stat-box"><small>MAG</small><strong id="sMag">0</strong></div>
+        </div>
+
+        <div class="skill-list" id="hunterSkills"></div>
+
+        <div style="display:flex;gap:8px;">
+          <button class="btn primary" id="captureBtn" style="flex:1;">Capture into 3D Vault</button>
+          <button class="btn" id="battleWildBtn" style="flex:1;">Battle This Rift</button>
+        </div>
+        <div id="huntMsg" style="font-size:0.78rem;color:var(--cyan);min-height:18px;"></div>
+      </div>
+
+      <!-- TAB 2: 3D BATTLE ARENA -->
+      <div class="tab-pane" id="tab-battle">
+        <div class="input-row">
+          <select id="bossSelect"></select>
+          <button class="btn primary" id="startBossBtn">Engage</button>
+        </div>
+        <div class="hp-wrap">
+          <div class="hp-card">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--gold);" id="bPlayerLabel">Player</div>
+            <div style="font-size:0.72rem;color:var(--cyan);" id="bPlayerHpTxt">0 / 0 HP</div>
+            <div class="hp-bar-bg"><div class="hp-bar-fill" id="bPlayerHpBar" style="width:100%;"></div></div>
+          </div>
+          <div class="hp-card">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--pink);" id="bEnemyLabel">Enemy</div>
+            <div style="font-size:0.72rem;color:var(--muted);" id="bEnemyHpTxt">0 / 0 HP</div>
+            <div class="hp-bar-bg"><div class="hp-bar-fill enemy" id="bEnemyHpBar" style="width:100%;"></div></div>
+          </div>
+        </div>
+        <div class="skill-list" id="battleSkills"></div>
+        <div class="battle-log" id="battleLog"></div>
+      </div>
+
+      <!-- TAB 3: 3D BESTIARY VAULT -->
+      <div class="tab-pane" id="tab-vault">
+        <div style="font-size:0.8rem;color:var(--muted);">Click any captured domain creature to inspect in 3D &amp; set as your active fighter:</div>
+        <div class="vault-list" id="vaultList"></div>
+      </div>
+
+      <!-- TAB 4: DOMAIN FUSION LAB -->
+      <div class="tab-pane" id="tab-fusion">
+        <div style="font-size:0.8rem;color:var(--muted);">Splice two captured domains into a deterministic <strong>.fusion</strong> hybrid creature:</div>
+        <div class="input-row">
+          <select id="fuseA"></select>
+          <select id="fuseB"></select>
+        </div>
+        <div id="fusionPreviewTxt" style="font-size:0.82rem;color:var(--gold);"></div>
+        <button class="btn primary" id="fuseBtn">Synthesize &amp; Capture Hybrid</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>NetRift 3D</strong> — Spiritual sequel inspired by late-1990s web-hunting monster RPGs &amp; Bryce 3D raytraced aesthetics. Every domain, subdomain, and path deterministically generates a unique low-poly 3D creature.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
