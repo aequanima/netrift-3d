@@ -1,6 +1,6 @@
 // NetRift 3D — Main Application Controller (Hunter, Subdomain Explorer, 3D Combat, Vault, Fusion)
 import { generateMonster, fuseDomains } from "./genetics.js";
-import { BryceStage } from "./bryce3d.js";
+import { BryceStage, getCreatureThumb } from "./bryce3d.js";
 import { bryceAudio } from "./audio.js";
 
 const BOSSES = [
@@ -253,10 +253,14 @@ function renderVault() {
     const m = generateMonster(entry.url, entry.level);
     const row = document.createElement("div");
     row.className = "vault-item" + (idx === activeVaultIdx ? " selected" : "");
+    const thumb = getCreatureThumb(m);
     row.innerHTML = `
-      <div>
-        <strong style="color:#ffd166;">${m.name}</strong> <span style="font-size:0.76rem;color:#38e8ff;">Lv.${m.level} ${m.realm.name} ${m.archetype.name}</span>
-        <div style="font-size:0.72rem;color:#8faad0;">${m.url} • ${m.caste.label}</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="${thumb}" alt="${m.name}" style="width:44px;height:44px;image-rendering:pixelated;background:#040814;border:1px solid #284b7a;border-radius:6px;">
+        <div>
+          <strong style="color:#ffd166;">${m.name}</strong> <span style="font-size:0.76rem;color:#38e8ff;">Lv.${m.level} ${m.realm.name} ${m.archetype.name}</span>
+          <div style="font-size:0.72rem;color:#8faad0;">${m.url} • ${m.caste.label}</div>
+        </div>
       </div>
       <div style="display:flex;gap:5px;">
         <button class="btn" data-act="select">${idx === activeVaultIdx ? "Active" : "Select"}</button>
@@ -335,6 +339,18 @@ document.getElementById("captureBtn").addEventListener("click", captureCurrent);
 document.getElementById("battleWildBtn").addEventListener("click", () => {
   startBattleWith(currentWild);
   setTab("battle");
+});
+document.getElementById("ditherBtn").addEventListener("click", (e) => {
+  stage.setDither(!stage.dither);
+  e.target.textContent = stage.dither ? "Dither: On" : "Dither: Off";
+});
+document.getElementById("exportPngBtn").addEventListener("click", () => {
+  const url = stage.exportCurrentPng();
+  if (!url) return;
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${currentWild.name.toLowerCase()}-${currentWild.parsed.rootDomain}.png`;
+  a.click();
 });
 document.getElementById("muteBtn").addEventListener("click", (e) => {
   const muted = bryceAudio.toggleMute();

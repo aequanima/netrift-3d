@@ -10,13 +10,15 @@
   <header>
     <div class="brand">
       <h1>NETRIFT 3D</h1>
-      <span>Deterministic Domain Genetics • Procedural Bryce 3D Low-Poly Engine</span>
+      <span>Deterministic Domain Genetics • Pre-Rendered 3D→2D Bryce Sprite Engine</span>
     </div>
     <nav class="top-nav">
       <button class="btn tab-btn active" data-tab="hunter">Domain Hunter</button>
-      <button class="btn tab-btn" data-tab="battle">3D Battle Arena</button>
-      <button class="btn tab-btn" data-tab="vault">3D Vault</button>
+      <button class="btn tab-btn" data-tab="battle">Battle Arena</button>
+      <button class="btn tab-btn" data-tab="vault">Bestiary Vault</button>
       <button class="btn tab-btn" data-tab="fusion">Fusion Lab</button>
+      <button class="btn" id="ditherBtn">Dither: On</button>
+      <button class="btn" id="exportPngBtn">Save Sprite</button>
       <button class="btn" id="muteBtn">Audio: On</button>
     </nav>
   </header>
@@ -35,7 +37,7 @@
             <div class="hud-sub" id="hudRarity">DNA #00000000</div>
           </div>
         </div>
-        <div class="hud-hint">Drag to orbit • Scroll to zoom</div>
+        <div class="hud-hint">160×160 Pre-Rendered 3D→2D Bryce Sprite • 8 FPS</div>
       </div>
 
       <!-- 4-TIER HIERARCHICAL URL GENETICS READOUT -->
